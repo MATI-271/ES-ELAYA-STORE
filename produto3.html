@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moletom de Algodão - Produto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+      <div class="logo"><div class="dot">ES</div><strong>Elaya Store</strong></div>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="carrinho.html">Carrinho</a>
+    </nav>
+  </header>
+
+  <main class="produto-container">
+    <!-- Galeria de imagens -->
+    <div class="galeria">
+      <img src="imagens/moletom_branco.png" 
+           alt="Jaqueta" class="imagem-principal">
+
+      <div class="miniaturas">
+        <img src="imagens/moletom_branco.png"
+             alt="Moletom branco" onclick="trocarImagem(this)">
+        <img src="imagens/moletom_preto.png" 
+             alt="Moletom preto" onclick="trocarImagem(this)">
+         <img src="imagens/marrom.png" 
+             alt="Moletom marrom" onclick="trocarImagem(this)">
+      </div>
+    </div>
+
+    <!-- Informações do produto -->
+    <div class="detalhes">
+      <h2>Moletom de Algodão</h2>
+      <p class="preco">R$ 109,99</p>
+      <p class="descricao">
+          Confeccionado com algodão orgânico, este moletom oferece conforto e respirabilidade, respeitando o meio ambiente com processos de produção sustentáveis.
+      </p>
+
+      <!-- Seleção de tamanho -->
+      <label for="tamanho">Tamanho:</label>
+      <select id="tamanho">
+        <option>P</option>
+        <option>M</option>
+        <option>G</option>
+        <option>GG</option>
+      </select>
+
+      <!-- Seleção de cor -->
+      <label for="cor">Cor:</label>
+      <select id="cor">
+        <option>Branco</option>
+        <option>Preto</option>
+        <option>Marrom</option>
+      </select>
+
+      <!-- Botão de compra -->
+      <button onclick="addToCartFromDOM(this)" data-id="produto3" data-price="R$ 109,99" data-img=""    >Adicionar ao carrinho</button>
+    </div>
+  </main>
+
+  <script>
+    function trocarImagem(img) {
+      document.querySelector('.imagem-principal').src = img.src;
+    }
+    function adicionarAoCarrinho() {
+      alert("Produto adicionado ao carrinho!");
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

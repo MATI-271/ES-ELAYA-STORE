@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calça Jeans - Produto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+      <div class="logo"><div class="dot">ES</div><strong>Elaya Store</strong></div>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="carrinho.html">Carrinho</a>
+    </nav>
+  </header>
+
+  <main class="produto-container">
+    <!-- Galeria de imagens -->
+    <div class="galeria">
+      <img src="imagens/calca_jeans_frente.png" 
+           alt="Calça Jeans" class="imagem-principal">
+
+      <div class="miniaturas">
+        <img src="imagens/calca_jeans_frente.png"
+             alt="Calça Jeans frente" onclick="trocarImagem(this)">
+        <img src="imagens/calca_jeans_frente_2.png" 
+             alt="Calça Jeans frente 2" onclick="trocarImagem(this)">
+        <img src="imagens/calca_jeans_costas.png" 
+             alt="Calça Jeans costas" onclick="trocarImagem(this)">
+      </div>
+    </div>
+
+    <!-- Informações do produto -->
+    <div class="detalhes">
+      <h2>Calça Jeans</h2>
+      <p class="preco">R$ 79,99</p>
+      <p class="descricao">
+          Produzida a partir de tecidos jeans reciclados, esta calça une estilo e consciência ambiental. Seu denim de alta qualidade garante durabilidade, oferecem opções para todos os gostos.
+      </p>
+
+      <!-- Seleção de tamanho -->
+      <label for="tamanho">Tamanho:</label>
+      <select id="tamanho">
+        <option>P</option>
+        <option>M</option>
+        <option>G</option>
+        <option>GG</option>
+      </select>
+
+      <!-- Seleção de cor -->
+      <label for="cor">Cor:</label>
+      <select id="cor">
+        <option>Cor Única</option>
+      </select>
+
+      <!-- Botão de compra -->
+      <button onclick="addToCartFromDOM(this)" data-id="produto5" data-price="R$ 79,99" data-img=""    >Adicionar ao carrinho</button>
+    </div>
+  </main>
+
+  <script>
+    function trocarImagem(img) {
+      document.querySelector('.imagem-principal').src = img.src;
+    }
+    function adicionarAoCarrinho() {
+      alert("Produto adicionado ao carrinho!");
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

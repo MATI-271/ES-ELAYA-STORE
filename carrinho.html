@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ES Elaya Store - Carrinho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><div class="dot">ES</div><strong>Elaya Store</strong></div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="carrinho.html">Carrinho</a>
+    </nav>
+  </header>
+
+  <main style="max-width:800px;margin:auto;padding:20px">
+    <h2>Seu Carrinho</h2>
+    <div id="cartItems"></div>
+    <div style="margin-top:20px;font-size:18px">
+      <strong>Total: <span id="cartTotal">R$ 0,00</span></strong>
+    </div>
+
+    <hr style="margin:30px 0">
+
+    <h3>Finalizar Compra</h3>
+    <form id="checkoutForm" class="checkout-form">
+      <label>Nome completo:</label>
+      <input type="text" name="nome" required>
+
+      <label>Endereço de entrega:</label>
+      <input type="text" name="endereco" required>
+
+      <label>Forma de pagamento:</label>
+      <select name="pagamento" required>
+        <option value="">Selecione</option>
+        <option value="pix">PIX</option>
+        <option value="cartao">Cartão de Crédito</option>
+        <option value="debito">Cartão de Débito</option>
+        <option value="dinheiro">Dinheiro</option>
+      </select>
+
+      
+    </form>
+    <div class="botao-container">
+        <button onclick="finalizarCompra()" class="btn btn-danger">Finalizar compra</button>
+    </div>    
+
+  <script src="script.js"></script>
+  <script>
+    renderCartPage();
+
+    // Captura envio do checkout
+    document.getElementById("checkoutForm").addEventListener("submit", e=>{
+      e.preventDefault();
+      alert("✅ Pedido confirmado! Obrigado por comprar conosco.");
+      state.cart = []; // limpa carrinho
+      saveCart(); // salva o carrinho vazio;
+      renderCartPage();
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+const state={cart:JSON.parse(localStorage.getItem('cart')||'[]')};
+function saveCart(){localStorage.setItem('cart',JSON.stringify(state.cart));}
+function addToCart(p){let f=state.cart.find(i=>i.id===p.id);if(f)f.qty++;else state.cart.push({...p});saveCart();alert(p.name+' adicionado!');}
+function money(v){return 'R$ '+v.toFixed(2).replace('.',',');}
+function renderCartPage(){const el=document.getElementById('cartItems');el.innerHTML='';let total=0;state.cart.forEach(i=>{total+=i.price*i.qty;el.innerHTML+=`<div class='item'><div>${i.name} (x${i.qty})</div><div>${money(i.price*i.qty)}</div></div>`});if(state.cart.length===0)el.innerHTML='<div class="empty">Carrinho vazio</div>';document.getElementById('cartTotal').textContent=money(total);}

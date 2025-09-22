@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vestido Rio - Produto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+      <div class="logo"><div class="dot">ES</div><strong>Elaya Store</strong></div>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="carrinho.html">Carrinho</a>
+    </nav>
+  </header>
+
+  <main class="produto-container">
+    <!-- Galeria de imagens -->
+    <div class="galeria">
+      <img src="imagens/frente_vestido_rio.png" 
+           alt="Vestido Rio" class="imagem-principal">
+
+      <div class="miniaturas">
+        <img src="imagens/frente_vestido_rio.png"
+             alt="Vestido Rio" onclick="trocarImagem(this)">
+        <img src="imagens/costas_vestido_rio.png" 
+             alt="Vestido Rio" onclick="trocarImagem(this)">
+      </div>
+    </div>
+
+    <!-- Informações do produto -->
+    <div class="detalhes">
+      <h2>Vestido Rio</h2>
+      <p class="preco">R$ 149,99</p>
+      <p class="descricao">
+          O Vestido Rio combina frescor e praticidade em uma peça versátil para diversas ocasiões. Confeccionado com tecidos sustentáveis e de toque suave, ele traz um caimento fluido que valoriza o corpo com conforto.
+      </p>
+
+      <!-- Seleção de tamanho -->
+      <label for="tamanho">Tamanho:</label>
+      <select id="tamanho">
+        <option>P</option>
+        <option>M</option>
+        <option>G</option>
+        <option>GG</option>
+      </select>
+
+      <!-- Seleção de cor -->
+      <label for="cor">Cor:</label>
+      <select id="cor">
+        <option>Cor Única</option>
+      </select>
+
+      <!-- Botão de compra -->
+      <button onclick="addToCartFromDOM(this)" data-id="produto2" data-price="R$ 149,99" data-img=""    >Adicionar ao carrinho</button>
+    </div>
+  </main>
+
+  <script>
+    function trocarImagem(img) {
+      document.querySelector('.imagem-principal').src = img.src;
+    }
+    function adicionarAoCarrinho() {
+      alert("Produto adicionado ao carrinho!");
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
